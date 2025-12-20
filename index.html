@@ -15,25 +15,22 @@ body{
   margin:0;
   min-height:100vh;
   background:linear-gradient(135deg,#f0fdf4,#e0f2fe);
-  padding-bottom:60px;
 }
 
-
+/* Header without image */
 header{
-  display:flex;
-  align-items:center;
-  gap:15px;
-  padding:10px 20px;
+  padding:12px 20px;
   background:linear-gradient(90deg,#ffffff,#e0e7ff);
   border-bottom:3px solid #6366f1;
 }
-header img{height:60px;}
-header h2{margin:0;color:#1e3a8a;}
-
+header h2{
+  margin:0;
+  color:#1e3a8a;
+}
 
 .app{
   display:flex;
-  height:calc(100vh - 120px);
+  height:calc(100vh - 60px);
 }
 
 .controls{
@@ -72,6 +69,18 @@ select{
   border:1px solid #94a3b8;
 }
 
+button{
+  width:100%;
+  margin-top:15px;
+  padding:8px;
+  font-size:15px;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  background:#ef4444;
+  color:white;
+  font-weight:bold;
+}
 
 .demo-area{
   flex:1;
@@ -88,7 +97,6 @@ select{
   padding:20px;
 }
 
-
 .box{
   width:120px;
   height:120px;
@@ -102,26 +110,23 @@ select{
   position:relative;
 }
 
-
-.note{
-  margin-top:10px;
-  padding:10px;
-  background:#fde68a;
+.code-box, .desc-box{
+  margin-top:15px;
+  padding:12px;
   border-radius:8px;
   font-size:14px;
-  color:#78350f;
+  white-space:pre-line;
 }
 
+.code-box{
+  background:#0f172a;
+  color:#e5e7eb;
+  font-family:monospace;
+}
 
-footer{
-  position:fixed;
-  bottom:0;
-  left:0;
-  width:100%;
-  text-align:center;
-  padding:10px;
-  color:#fff;
-  background:linear-gradient(90deg,#0f172a,#1e3a8a);
+.desc-box{
+  background:#065f46;
+  color:#ecfeff;
 }
 </style>
 </head>
@@ -129,144 +134,169 @@ footer{
 <body>
 
 <header>
-  <a href="https://www.saveetha.ac.in" target="_blank">
-    <img src="logo.png" alt="Saveetha Engineering College">
-  </a>
   <h2>Border & Position Interactive Demo</h2>
 </header>
 
 <div class="app">
 
+<div class="controls">
+<h1>CSS Controls</h1>
 
-  <div class="controls">
-    <h1>CSS Controls</h1>
+<div class="section-title">Border Properties</div>
 
-    <div class="section-title">Border Properties</div>
+<div class="group">
+<h2>border-style</h2>
+<select onchange="setStyle(this,'borderStyle',this.value)">
+<option selected>Choose</option>
+<option>solid</option>
+<option>dashed</option>
+<option>dotted</option>
+<option>double</option>
+<option>groove</option>
+<option>ridge</option>
+<option>inset</option>
+<option>outset</option>
+</select>
+</div>
 
-    <div class="group">
-      <h2>border-style</h2>
-      <select onchange="setStyle('borderStyle',this.value)">
-        <option disabled selected>Choose</option>
-        <option>solid</option>
-        <option>dashed</option>
-        <option>dotted</option>
-        <option>double</option>
-        <option>groove</option>
-        <option>ridge</option>
-        <option>inset</option>
-        <option>outset</option>
-      </select>
-    </div>
+<div class="group">
+<h2>border-width</h2>
+<select onchange="setStyle(this,'borderWidth',this.value)">
+<option selected>Choose</option>
+<option value="2px">2px</option>
+<option value="4px">4px</option>
+<option value="6px">6px</option>
+<option value="8px">8px</option>
+</select>
+</div>
 
-    <div class="group">
-      <h2>border-width</h2>
-      <select onchange="setStyle('borderWidth',this.value)">
-        <option disabled selected>Choose</option>
-        <option value="2px">2px</option>
-        <option value="4px">4px</option>
-        <option value="6px">6px</option>
-        <option value="8px">8px</option>
-      </select>
-    </div>
+<div class="group">
+<h2>border-color</h2>
+<select onchange="setStyle(this,'borderColor',this.value)">
+<option selected>Choose</option>
+<option value="black">Black</option>
+<option value="red">Red</option>
+<option value="green">Green</option>
+<option value="blue">Blue</option>
+<option value="orange">Orange</option>
+<option value="purple">Purple</option>
+</select>
+</div>
 
-    <div class="group">
-      <h2>border-color</h2>
-      <select onchange="setStyle('borderColor',this.value)">
-        <option disabled selected>Choose</option>
-        <option value="black">Black</option>
-        <option value="red">Red</option>
-        <option value="green">Green</option>
-        <option value="blue">Blue</option>
-        <option value="orange">Orange</option>
-        <option value="purple">Purple</option>
-      </select>
-    </div>
+<div class="section-title">Position Properties</div>
 
-    <div class="section-title">Position Properties</div>
+<div class="group">
+<h2>position</h2>
+<select onchange="setStyle(this,'position',this.value)">
+<option selected>Choose</option>
+<option>relative</option>
+<option>absolute</option>
+<option>fixed</option>
+</select>
+</div>
 
-    <div class="group">
-      <h2>position</h2>
-      <select onchange="setStyle('position',this.value)">
-        <option disabled selected>Choose</option>
-        <option>relative</option>
-        <option>absolute</option>
-        <option>fixed</option>
-      </select>
-    </div>
+<div class="group">
+<h2>top</h2>
+<select onchange="setStyle(this,'top',this.value)">
+<option selected>Choose</option>
+<option value="0px">0px</option>
+<option value="20px">20px</option>
+<option value="50px">50px</option>
+<option value="100px">100px</option>
+</select>
+</div>
 
-    <div class="group">
-      <h2>top</h2>
-      <select onchange="setStyle('top',this.value)">
-        <option disabled selected>Choose</option>
-        <option value="0px">0px</option>
-        <option value="20px">20px</option>
-        <option value="50px">50px</option>
-        <option value="100px">100px</option>
-      </select>
-    </div>
+<div class="group">
+<h2>right</h2>
+<select onchange="setStyle(this,'right',this.value)">
+<option selected>Choose</option>
+<option value="0px">0px</option>
+<option value="20px">20px</option>
+<option value="50px">50px</option>
+<option value="100px">100px</option>
+</select>
+</div>
 
-    <div class="group">
-      <h2>right</h2>
-      <select onchange="setStyle('right',this.value)">
-        <option disabled selected>Choose</option>
-        <option value="0px">0px</option>
-        <option value="20px">20px</option>
-        <option value="50px">50px</option>
-        <option value="100px">100px</option>
-      </select>
-    </div>
+<div class="group">
+<h2>bottom</h2>
+<select onchange="setStyle(this,'bottom',this.value)">
+<option selected>Choose</option>
+<option value="0px">0px</option>
+<option value="20px">20px</option>
+<option value="50px">50px</option>
+<option value="100px">100px</option>
+</select>
+</div>
 
-    <div class="group">
-      <h2>bottom</h2>
-      <select onchange="setStyle('bottom',this.value)">
-        <option disabled selected>Choose</option>
-        <option value="0px">0px</option>
-        <option value="20px">20px</option>
-        <option value="50px">50px</option>
-        <option value="100px">100px</option>
-      </select>
-    </div>
+<div class="group">
+<h2>left</h2>
+<select onchange="setStyle(this,'left',this.value)">
+<option selected>Choose</option>
+<option value="0px">0px</option>
+<option value="20px">20px</option>
+<option value="50px">50px</option>
+<option value="100px">100px</option>
+</select>
+</div>
 
-    <div class="group">
-      <h2>left</h2>
-      <select onchange="setStyle('left',this.value)">
-        <option disabled selected>Choose</option>
-        <option value="0px">0px</option>
-        <option value="20px">20px</option>
-        <option value="50px">50px</option>
-        <option value="100px">100px</option>
-      </select>
-    </div>
+<button onclick="resetAll()">Reset</button>
+</div>
 
-  </div>
+<div class="demo-area">
+<h2>Live Demo Area</h2>
 
+<div class="stage">
+<div class="box" id="box">BOX</div>
+</div>
 
-  <div class="demo-area">
-    <h2>Live Demo Area</h2>
-
-    <div class="stage">
-      <div class="box" id="box">BOX</div>
-    </div>
-
-    <div class="note">
-      Border properties work always.  
-      <b>relative</b> → moves from original position.  
-      <b>absolute</b> → positioned inside the dashed container.  
-      <b>fixed</b> → fixed to the browser window.
-    </div>
-  </div>
+<div class="code-box" id="codeBox">/* CSS code will appear here */</div>
+<div class="desc-box" id="descBox">Description will appear here</div>
+</div>
 
 </div>
 
-<footer>
-  © 2025 | Designed &amp; Developed by <strong>Dr. R. Selvakumar</strong>
-</footer>
-
 <script>
 const box = document.getElementById("box");
+const codeBox = document.getElementById("codeBox");
+const descBox = document.getElementById("descBox");
 
-function setStyle(prop,value){
+let appliedStyles = {};
+
+const descriptions = {
+  borderStyle:"Sets the visual style of the border.",
+  borderWidth:"Defines the thickness of the border.",
+  borderColor:"Specifies the border color.",
+  position:"Controls how the element is positioned.",
+  top:"Moves element downward from the top.",
+  right:"Moves element leftward from the right.",
+  bottom:"Moves element upward from the bottom.",
+  left:"Moves element rightward from the left."
+};
+
+function setStyle(select, prop, value){
+  if(value === "Choose") return;
+
   box.style[prop] = value;
+  appliedStyles[prop] = value;
+
+  renderCode();
+  descBox.textContent = descriptions[prop];
+}
+
+function renderCode(){
+  let css = "";
+  for(const prop in appliedStyles){
+    css += `${prop}: ${appliedStyles[prop]};\n`;
+  }
+  codeBox.textContent = css || "/* CSS code will appear here */";
+}
+
+function resetAll(){
+  box.removeAttribute("style");
+  appliedStyles = {};
+  codeBox.textContent = "/* CSS code will appear here */";
+  descBox.textContent = "Description will appear here";
+  document.querySelectorAll("select").forEach(s => s.selectedIndex = 0);
 }
 </script>
 
